@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  background: #141312;
+  color: #f3ebe0;
+  font-family: Heebo, Arial, sans-serif;
+}
+
+#booking h2 {
+  color: #f3ebe0;
+  font-family: "Frank Ruhl Libre", Georgia, serif;
+  font-weight: 400;
+}
