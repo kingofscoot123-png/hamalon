@@ -14,6 +14,7 @@ import {
   VolumeX,
   Waves,
 } from "lucide-react";
+import { detailShots, images } from "@/lib/images";
 
 /* A slow drive into a courtyard, cut to the wheel, and then the house itself.
 
@@ -110,25 +111,32 @@ const FILM_MP4_LARGE = "https://cdn.21st.dev/assets/mirror/8a/8a1a09c935d9e62af1
 const FILM_WEBM = "https://cdn.21st.dev/assets/mirror/b5/b53eca8efc99193bfbd09e482a9d86aa86b44ddffd5c1be467511364b1a11d9f.webm";
 const FILM_MP4 = "https://cdn.21st.dev/assets/mirror/b6/b6a771ced9b5a916301cafa6cef4ba34f59775ebbc70b42f268158c25a08512a.mp4";
 const WIDE = "(min-width: 1000px)";
-const POSTER = "https://cdn.21st.dev/assets/mirror/d8/d8ed81c5636e431eb2c1417528f68ce48ee2688c45ece4b52814a6892a213060.webp";
+const POSTER = images.poster;
 const H264_LARGE = 'video/mp4; codecs="avc1.640032"';
 const H264 = 'video/mp4; codecs="avc1.64001f"';
 
-const NAV = { brand: "הבית השלם", number: "/ 01", place: "ישראל" };
+const NAV = { brand: "הבית השלם", number: "/ 01", place: "ראש העין" };
 
 const STATEMENT = ["יש מקומות", "שנועדו", "להאט אותך."];
 
 const FACTS = [
-  { title: "מיקום", value: "ישראל", Icon: MapPin },
+  { title: "מיקום", value: "ראש העין", Icon: MapPin },
   { title: "עונה", value: "כל השנה", Icon: CalendarRange },
-  { title: "מגורים", value: "12 חדרים", Icon: BedDouble },
+  { title: "לינה", value: "12 יחידות", Icon: BedDouble },
 ] as const;
 
 const HOUSE = {
-  kicker: "הארמון",
-  title: { before: "נבנה סביב קו ארוך אחד של ", italic: "מים." },
-  text: "הבית השלם נפתח לאורחים כבית מלון יוקרתי. השער נסגר עם דמדומים. אחרי כן החצר שייכת לאנשים השוהים.",
+  kicker: "הבית",
+  title: { before: "חצר אבן, מים ו", italic: "שקט." },
+  text: "בית מלון בוטיק סביב חצר פנימית — אור ערב, בריכה מוארת, וארוחת בוקר לפני שיוצאים ליום.",
 };
+
+const DETAIL_BEATS = [
+  { enter: [0.14, 0.17], exit: [0.2, 0.24], index: 0 },
+  { enter: [0.34, 0.37], exit: [0.41, 0.45], index: 1 },
+  { enter: [0.5, 0.53], exit: [0.57, 0.61], index: 2 },
+  { enter: [0.68, 0.71], exit: [0.75, 0.79], index: 3 },
+] as const;
 
 const STAY = {
   kicker: "שהייה",
@@ -138,28 +146,28 @@ const STAY = {
 
 const ROOMS = [
   {
-    image: "https://cdn.21st.dev/assets/mirror/4f/4ff64198d8ab147f39a5ed8e2e9c06b49b01028c61c3d4869eb941dcbd9dcd11.webp",
-    alt: "בית השער באבן בשעת דמדומים, הבריכה נראית דרך הקשת",
+    image: images.roomSuite,
+    alt: "סוויטה מעל הכניסה עם מרפסת לחצר הפנימית",
     Icon: DoorOpen,
     art: "ארבע סוויטות",
     title: "בית השער",
-    text: "מעל הכניסה, עם מרפסת גג מול השקיעה.",
+    text: "מעל הכניסה, מרפסת מול השקיעה.",
   },
   {
-    image: "https://cdn.21st.dev/assets/mirror/41/41184d71781138b8a4df7f3a435e5fd325712e07b477daa3a25573c3218db17a.webp",
-    alt: "הבריכה הארוכה בין עצים, קשתות מוארות בקצה",
+    image: images.pool,
+    alt: "בריכה בין קירות אבן ואור ערב רך",
     Icon: Waves,
     art: "שמונה חדרים",
     title: "חדרי הבריכה",
-    text: "כל חדר נפתח היישר אל המים. הבריכה מוארת עד חצות.",
+    text: "יציאה למים. תאורה שקטה עד חצות.",
   },
   {
-    image: "https://cdn.21st.dev/assets/mirror/5c/5c567befff1841e46cfe6ea534d12912237ba32e43a80f4d267e7864e9a3d870.webp",
-    alt: "ספות נמוכות תחת הארקדה ליד הבריכה, פנסים דולקים",
+    image: images.courtyardDining,
+    alt: "שולחן ארוחה בחצר תחת קשתות אבן",
     Icon: UtensilsCrossed,
-    art: "ארוחה בשמונה",
-    title: "החצר",
-    text: "שולחן אחד תחת הקשתות, תפריט אחד, נכתב בכל בוקר מהגן.",
+    art: "חדרי קרקע",
+    title: "חדרי החצר",
+    text: "פטיו אבן, ארוחת בוקר מהמטבח המקומי.",
   },
 ] as const;
 
@@ -569,6 +577,25 @@ const STILE = `
   background: var(--aps-nacht);
   opacity: 0;
   pointer-events: none;
+}
+
+.arrival-palace-scroll .aps-details {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.arrival-palace-scroll .aps-detail {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.12s linear;
+}
+.arrival-palace-scroll .aps-detail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.92) contrast(1.02);
 }
 
 .arrival-palace-scroll .aps-grain-track {
@@ -1160,6 +1187,7 @@ export function ArrivalPalaceScroll() {
   const cta = useRef<HTMLButtonElement>(null);
   const arrow = useRef<HTMLSpanElement>(null);
   const blende = useRef<HTMLDivElement>(null);
+  const detailEls = useRef<(HTMLDivElement | null)[]>([]);
   const grain = useRef<HTMLDivElement>(null);
   const parts = useRef<Partial<Record<Name, HTMLElement | null>>>({});
   const anlage = useRef<Anlage | null>(null);
@@ -1349,6 +1377,15 @@ export function ArrivalPalaceScroll() {
         write(dark, "opacity", coverage.toFixed(3));
       }
 
+      for (let i = 0; i < DETAIL_BEATS.length; i += 1) {
+        const d = DETAIL_BEATS[i];
+        const enter = walk(clamp((p - d.enter[0]) / (d.enter[1] - d.enter[0])));
+        const exit = walk(clamp((p - d.exit[0]) / (d.exit[1] - d.exit[0])));
+        const op = enter * (1 - exit);
+        const shot = detailEls.current[i];
+        if (shot) write(shot, "opacity", op.toFixed(3));
+      }
+
       const arrowEl = arrow.current;
       if (arrowEl && ctaRect && ctaRect.width > 0) {
         let target = 0;
@@ -1414,7 +1451,7 @@ export function ArrivalPalaceScroll() {
             muted
             playsInline
             disablePictureInPicture
-            aria-label="נסיעה איטית בחצר, דרך שער אבן ולאורך בריכה ארוכה אל חזית ארמון בדמדומים"
+            aria-label="מעבר קולנועי בגלילה — מבט אל חצר, מים ואור ערב"
           >
             <source src={FILM_MP4_LARGE} type={H264_LARGE} media={WIDE} />
             <source src={FILM_WEBM_LARGE} type="video/webm" media={WIDE} />
@@ -1424,6 +1461,20 @@ export function ArrivalPalaceScroll() {
 
           <div className="aps-veil" aria-hidden />
           <div className="aps-dusk" ref={blende} aria-hidden />
+          <div className="aps-details" aria-hidden>
+            {detailShots.map((shot, i) => (
+              <div
+                key={shot.src}
+                className="aps-detail"
+                ref={(el) => {
+                  detailEls.current[i] = el;
+                }}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={shot.src} alt={shot.alt} />
+              </div>
+            ))}
+          </div>
 
           <nav className="aps-nav" data-aps ref={hold("nav")}>
             <span className="aps-nav-brand">
@@ -1480,7 +1531,7 @@ export function ArrivalPalaceScroll() {
                 01 / ההגעה
               </p>
               <p className="aps-note-text" data-aps ref={hold("noteText")}>
-                ארכיטקטורה של אור, מים ושתיקה.
+                אבן מקומית, מים ושקט בראש העין.
               </p>
             </div>
 
@@ -1506,7 +1557,13 @@ export function ArrivalPalaceScroll() {
                 </h2>
               </div>
               <div className="aps-cta-wrap" data-aps ref={hold("cta")}>
-                <button type="button" className="aps-cta" ref={cta} aria-label="גלו">
+                <button
+                  type="button"
+                  className="aps-cta"
+                  ref={cta}
+                  aria-label="גלו לחדרים"
+                  onClick={() => document.getElementById("rooms")?.scrollIntoView({ behavior: "smooth" })}
+                >
                   <span className="aps-ring" aria-hidden>
                     <svg viewBox="0 0 132 132">
                       <defs>
@@ -1576,7 +1633,7 @@ export function ArrivalPalaceScroll() {
             </motion.h3>
           </div>
           <motion.div variants={level}>
-            <a className="aps-full" href="#booking">
+            <a className="aps-full" href="#rooms">
               {STAY.cta}
               <ArrowRight strokeWidth={1.5} aria-hidden />
             </a>

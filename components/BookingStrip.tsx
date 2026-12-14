@@ -1,8 +1,5 @@
+import { GoldButton, GoldButtonOutline } from "@/components/GoldButton";
 import { content } from "@/lib/content";
-
-const BOOKING_WA = `https://wa.me/972543534973?text=${encodeURIComponent(
-  "שלום, אשמח לבדוק זמינות במלון הבית השלם.",
-)}`;
 
 export function BookingStrip() {
   return (
@@ -24,22 +21,15 @@ export function BookingStrip() {
           <p className="mt-3 max-w-md text-[15px] leading-relaxed text-[rgba(243,235,224,0.72)]">
             {content.brand} · {content.address}
           </p>
+          <p className="mt-2 text-[13px] text-[rgba(243,235,224,0.55)]">
+            צ&apos;ק-אין מ־{content.beforeArrival.checkIn} · מענה {content.serviceHours}
+          </p>
         </div>
         <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
-          <a
-            href={BOOKING_WA}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center rounded-full border border-[#c9a468] bg-[#c9a468] px-6 py-3 text-[13px] font-semibold text-[#141312] transition hover:bg-transparent hover:text-[#c9a468]"
-          >
-            וואטסאפ
-          </a>
-          <a
-            href={content.phoneHref}
-            className="inline-flex items-center rounded-full border border-[rgba(243,235,224,0.28)] px-6 py-3 text-[13px] font-medium text-[#f3ebe0] transition hover:border-[#c9a468] hover:text-[#c9a468]"
-          >
-            {content.phoneDisplay}
-          </a>
+          <GoldButton href={content.whatsappHref} target="_blank" rel="noopener noreferrer">
+            בדיקת זמינות
+          </GoldButton>
+          <GoldButtonOutline href={content.phoneHref}>{content.phoneDisplay}</GoldButtonOutline>
           <a
             href={content.mapsHref}
             target="_blank"
