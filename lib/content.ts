@@ -77,12 +77,12 @@ export const content = {
   gallery: [
     { src: images.exterior, alt: "חזית אבן וחצר פנימית בשעת דמדומים" },
     { src: images.pool, alt: "בריכה מוארת בין קירות אבן" },
-    { src: images.roomSuite, alt: "חדר אורחים עם מצעים לבנים ותאורה רכה" },
-    { src: images.food, alt: "מנה מהמטבח — ירקות מהשוק ולחם טרי" },
+    { src: images.courtyard, alt: "חצר פנימית עם אבן ואור ערב" },
     { src: images.courtyardDining, alt: "שולחן ארוחה תחת קשתות באור נרות" },
-    { src: images.breakfast, alt: "ארוחת בוקר על שולחן אבן" },
     { src: images.spa, alt: "פינת שקט עם מים וצמחים" },
     { src: images.stone, alt: "פרט אדריכלי — אבן ופנס חם" },
+    { src: images.warmLight, alt: "מעבר מואר בחצר המלון" },
+    { src: images.key, alt: "פרט עץ ואור חם בכניסה" },
   ],
   dining: {
     kicker: "החצר",

@@ -14,7 +14,7 @@ import {
   VolumeX,
   Waves,
 } from "lucide-react";
-import { detailShots, images } from "@/lib/images";
+import { images } from "@/lib/images";
 
 /* A slow drive into a courtyard, cut to the wheel, and then the house itself.
 
@@ -130,13 +130,6 @@ const HOUSE = {
   title: { before: "חצר אבן, מים ו", italic: "שקט." },
   text: "בית מלון בוטיק סביב חצר פנימית — אור ערב, בריכה מוארת, וארוחת בוקר לפני שיוצאים ליום.",
 };
-
-const DETAIL_BEATS = [
-  { enter: [0.14, 0.17], exit: [0.2, 0.24], index: 0 },
-  { enter: [0.34, 0.37], exit: [0.41, 0.45], index: 1 },
-  { enter: [0.5, 0.53], exit: [0.57, 0.61], index: 2 },
-  { enter: [0.68, 0.71], exit: [0.75, 0.79], index: 3 },
-] as const;
 
 const STAY = {
   kicker: "שהייה",
@@ -577,25 +570,6 @@ const STILE = `
   background: var(--aps-nacht);
   opacity: 0;
   pointer-events: none;
-}
-
-.arrival-palace-scroll .aps-details {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-}
-.arrival-palace-scroll .aps-detail {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 0.12s linear;
-}
-.arrival-palace-scroll .aps-detail img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: saturate(0.92) contrast(1.02);
 }
 
 .arrival-palace-scroll .aps-grain-track {
@@ -1187,7 +1161,6 @@ export function ArrivalPalaceScroll() {
   const cta = useRef<HTMLButtonElement>(null);
   const arrow = useRef<HTMLSpanElement>(null);
   const blende = useRef<HTMLDivElement>(null);
-  const detailEls = useRef<(HTMLDivElement | null)[]>([]);
   const grain = useRef<HTMLDivElement>(null);
   const parts = useRef<Partial<Record<Name, HTMLElement | null>>>({});
   const anlage = useRef<Anlage | null>(null);
@@ -1377,15 +1350,6 @@ export function ArrivalPalaceScroll() {
         write(dark, "opacity", coverage.toFixed(3));
       }
 
-      for (let i = 0; i < DETAIL_BEATS.length; i += 1) {
-        const d = DETAIL_BEATS[i];
-        const enter = walk(clamp((p - d.enter[0]) / (d.enter[1] - d.enter[0])));
-        const exit = walk(clamp((p - d.exit[0]) / (d.exit[1] - d.exit[0])));
-        const op = enter * (1 - exit);
-        const shot = detailEls.current[i];
-        if (shot) write(shot, "opacity", op.toFixed(3));
-      }
-
       const arrowEl = arrow.current;
       if (arrowEl && ctaRect && ctaRect.width > 0) {
         let target = 0;
@@ -1461,21 +1425,6 @@ export function ArrivalPalaceScroll() {
 
           <div className="aps-veil" aria-hidden />
           <div className="aps-dusk" ref={blende} aria-hidden />
-          <div className="aps-details" aria-hidden>
-            {detailShots.map((shot, i) => (
-              <div
-                key={shot.src}
-                className="aps-detail"
-                ref={(el) => {
-                  detailEls.current[i] = el;
-                }}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={shot.src} alt={shot.alt} />
-              </div>
-            ))}
-          </div>
-
           <nav className="aps-nav" data-aps ref={hold("nav")}>
             <span className="aps-nav-brand">
               {NAV.brand}
