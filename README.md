@@ -1,7 +1,10 @@
 # המלון · הבית השלם
 
-אתר מלון יוקרתי בעברית (RTL, Heebo + Frank Ruhl Libre, ArrivalPalaceScroll). פרויקט נפרד מאתר הקליניקה.
+אתר מלון יוקרתי בעברית (RTL, Heebo + Frank Ruhl Libre, ArrivalPalaceScroll).
 
+**פרויקט עצמאי לגמרי** — לא NEXD, לא אתר הקליניקה, ולא שום עבודה אחרת. לא למזג ולא להעתיק מכאן לפרויקטים אחרים.
+
+- באוויר: https://hamalon.vercel.app/
 - מאגר: https://github.com/kingofscoot123-png/hamalon
 - GitHub Pages: https://kingofscoot123-png.github.io/hamalon/
 
